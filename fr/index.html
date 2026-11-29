@@ -4,6 +4,8 @@
 <head>
 <meta charset="utf-8">
 <base href="../">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mathias Simoens · Ingénieur de gestion, data et photographie</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -1076,12 +1078,8 @@ html,body{overflow-x:clip}
 <!--
   You opened the source code. Not many people do.
 
-  ==========================================================
-   GOLDEN TICKET            GT-1896-MATTEKE
-  ==========================================================
-
-  Type it into the little terminal on the Projects card of the overview.
-  Reach 100% on the discovery status and the ticket turns into a real prize.
+  The golden ticket is not written anywhere in this file.
+  It only appears once this page is running: open the developer console.
 -->
 <div id="intro" aria-hidden="true"><i class="iris"></i><div class="in-rw"><i class="in-gl"></i><i class="rg o"></i><i class="rg i"></i><i class="ar o"></i><i class="ar i"></i></div></div>
 <script>(function(){ var H=document.documentElement; try{ var fx=H.getAttribute('data-lang'), lg=fx||'en';
@@ -1312,7 +1310,7 @@ esg_web_mining  gesture_recognition  privacy_guard  ...
     <p>Up to 3 hours of shooting, photo and video, by Above Belgium. You only cover the travel costs.</p>
     <ol class="gthow"><li>Take a screenshot of this ticket.</li><li>Send it to me in a message on Instagram.</li><li>We plan your shoot together.</li></ol>
     <div class="gtcta"><a class="gtbtn" id="gtclaim" href="https://www.instagram.com/abovebelgium/" target="_blank" rel="noopener">Message me on Instagram</a><span class="gtsm">Only the first person to send it wins.</span></div></div>
-  <div class="gtstub"><span class="gtv">Code</span><span class="gtno">ABGT-1896-001</span><img src="logos/above-belgium.svg" alt="Above Belgium"><span class="gtv">Valid for one shoot</span></div>
+  <div class="gtstub"><span class="gtv">Code</span><span class="gtno" id="gtcode"></span><img src="logos/above-belgium.svg" alt="Above Belgium"><span class="gtv">Valid for one shoot</span></div>
   <i class="gtshine"></i><i class="gtglare"></i>
 </div></div>
 <canvas id="gdust" aria-hidden="true"></canvas>
@@ -1351,7 +1349,7 @@ esg_web_mining  gesture_recognition  privacy_guard  ...
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
 </script>
 <script defer src="i18n.js"></script>
-<script>window.goatcounter={no_onload:true};</script>
+<script>window.goatcounter={no_onload:true}; if(window.top!==window.self){ try{ window.top.location=window.location.href; }catch(e){} }</script>
 <script async src="https://gc.zgo.at/count.js" data-goatcounter="https://simoensm.goatcounter.com/count"></script>
 <script type="module">
 import * as THREE from 'three';
@@ -1454,7 +1452,11 @@ function ticketWon(){ const inp=$('#tin'), term=inp?.closest('.term')||inp?.pare
   const b=$('#discb').getBoundingClientRect(), f=document.createElement('div'); f.className='gfly'; f.textContent='GOLDEN'; document.body.appendChild(f);
   const x0=r.left+r.width/2-37, y0=r.top-30, x1=b.left+b.width/2-37, y1=b.top+b.height/2-20;
   f.animate([{transform:`translate(${x0}px,${y0}px) scale(.3) rotate(-30deg)`,opacity:0},{transform:`translate(${x0}px,${y0-90}px) scale(1.4) rotate(8deg)`,opacity:1,offset:.35},{transform:`translate(${x1}px,${y1}px) scale(.25) rotate(360deg)`,opacity:.9}],{duration:1500,easing:'cubic-bezier(.5,0,.2,1)'}).onfinish=()=>{ f.remove(); discMark(); GD.burst(b.left+b.width/2,b.top+b.height/2,60); }; }
-function openGold(){ const G=$('#gold'); if(!G||G.classList.contains('on')) return; document.getElementById('disc')?.classList.remove('open'); G.classList.add('on'); G.setAttribute('aria-hidden','false');
+const _gk=(a)=>a.map((c,i)=>String.fromCharCode(c^((i*7+13)&255))).join('');
+const _ga=[74, 64, 54, 19, 17, 9, 1, 19, 8, 13, 7, 14, 36, 35, 42], _gb=[76, 86, 92, 118, 4, 1, 15, 7, 115, 97, 99, 106, 80];
+/* the golden ticket is printed in the console only, so it has to be found in the running page */
+setTimeout(()=>{ try{ console.log('%c GOLDEN TICKET %c '+_gk(_ga)+' ','background:#2b1d02;color:#ffe9a8;font:700 13px monospace;padding:6px 8px;border-radius:6px 0 0 6px','background:linear-gradient(90deg,#c8922f,#fff1c4,#e7bb52);color:#2b1d02;font:700 13px monospace;padding:6px 10px;border-radius:0 6px 6px 0'); console.log('%cType it into the terminal on the Projects card of the overview. Reach 100%% on the discovery status and it turns into a real prize.','color:#b8862b;font:12px sans-serif'); }catch(e){} },4000);
+function openGold(){ const G=$('#gold'); if(!G||G.classList.contains('on')) return; $('#gtcode').textContent=_gk(_gb); document.getElementById('disc')?.classList.remove('open'); G.classList.add('on'); G.setAttribute('aria-hidden','false');
   requestAnimationFrame(()=>requestAnimationFrame(()=>G.classList.add('vis'))); setTimeout(()=>{ GD.burst(innerWidth/2,innerHeight/2,260); GD.rain(true); },1100); }
 (()=>{ const t=document.querySelector('#gold .gt'); if(!t) return;
   t.addEventListener('animationend',e=>{ if(e.animationName==='gtin') t.classList.add('ready'); });
