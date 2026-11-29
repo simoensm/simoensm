@@ -165,6 +165,11 @@ html.night .cllogos a{background:rgba(255,255,255,.92)}
 .gt .gtshine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 48%,transparent 60%);transform:translateX(-120%)}
 #gold.vis .gt .gtshine{animation:gshine 1.4s 2.8s ease-in-out both}
 @keyframes gshine{to{transform:translateX(120%)}}
+/* after the entrance the ticket follows the cursor like a real card held in the light */
+#gold.vis .gt.ready{animation:gtsh 6s linear infinite;opacity:1;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+#gold.vis .gt.ready.tilt{transition:transform .12s linear,box-shadow .3s;box-shadow:calc(var(--ry,0deg) * -1.4) calc(40px + var(--rx,0deg) * 1.4) 140px -20px rgba(255,190,60,.6),0 0 0 1px rgba(255,236,170,.6) inset}
+.gt .gtglare{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:soft-light;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.95),rgba(255,255,255,.25) 25%,transparent 55%);transition:opacity .4s}
+.gt.tilt .gtglare{opacity:1}
 .gt::before{content:"";position:absolute;inset:10px;border:1.5px solid rgba(90,60,10,.35);border-radius:14px;pointer-events:none}
 .gt .gtmain>*,.gt .gtstub>*{opacity:0;transform:translateY(8px);transition:opacity .6s,transform .8s var(--spring)}
 #gold.vis .gt .gtmain>*,#gold.vis .gt .gtstub>*{opacity:1;transform:none;transition-delay:2.5s}
@@ -1263,7 +1268,7 @@ esg_web_mining  gesture_recognition  privacy_guard  ...
     <ol class="gthow"><li>Take a screenshot of this ticket.</li><li>Send it to me in a message on Instagram.</li><li>We plan your shoot together.</li></ol>
     <div class="gtcta"><a class="gtbtn" id="gtclaim" href="https://www.instagram.com/abovebelgium/" target="_blank" rel="noopener">Message me on Instagram</a><span class="gtsm">Only the first person to send it wins.</span></div></div>
   <div class="gtstub"><span class="gtv">Code</span><span class="gtno">ABGT-1896-001</span><img src="logos/above-belgium.svg" alt="Above Belgium"><span class="gtv">Valid for one shoot</span></div>
-  <i class="gtshine"></i>
+  <i class="gtshine"></i><i class="gtglare"></i>
 </div></div>
 <canvas id="gdust" aria-hidden="true"></canvas>
 <div id="recap" aria-hidden="true"><div class="rc-sheet" role="dialog" aria-label="Quick view">
@@ -1292,7 +1297,6 @@ esg_web_mining  gesture_recognition  privacy_guard  ...
       <section class="rc-sec rc-ab"><h4>Above Belgium</h4><div class="rc-stats"><div><b>10+</b><span>clients</span></div><div><b>4.98</b><span>on Google</span></div><div><b>2023</b><span>Self-employed</span></div></div></section>
     </div>
   </div>
-  <div class="rc-mrz" aria-hidden="true"><span>MS&lt;BEL&lt;SIMOENS&lt;&lt;MATHIAS&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</span><span>BUSINESS&lt;ANALYTICS&lt;&lt;DATA&lt;CODE&lt;LIGHT&lt;&lt;&lt;&lt;&lt;2027&lt;&lt;</span></div>
 </div></div>
 <div id="cvm" aria-hidden="true"><div class="cvp glass"><div class="cvh"><b>Curriculum vitae</b><span><a class="btn" href="cv.pdf" download>Download</a><a class="btn" href="cv.pdf" target="_blank" rel="noopener">Open</a><button class="btn solid" id="cvx">Close</button></span></div><iframe id="cvf" title="CV of Mathias Simoens"></iframe></div></div>
 <div id="glitch" aria-hidden="true"><div class="bars"></div><div class="sl"></div><div class="sl"></div><div class="sl"></div><div class="err" id="gerr"><div class="eh"><i></i>FATAL</div><div class="eb"><b>ERROR</b><p id="gmsg">mathias-simoens.abovebelgium.be has stopped responding.<br>Unexpected token in /egg. The website will close now.</p><div class="eq"><u></u></div></div></div></div>
@@ -1407,7 +1411,12 @@ function ticketWon(){ const inp=$('#tin'), term=inp?.closest('.term')||inp?.pare
   f.animate([{transform:`translate(${x0}px,${y0}px) scale(.3) rotate(-30deg)`,opacity:0},{transform:`translate(${x0}px,${y0-90}px) scale(1.4) rotate(8deg)`,opacity:1,offset:.35},{transform:`translate(${x1}px,${y1}px) scale(.25) rotate(360deg)`,opacity:.9}],{duration:1500,easing:'cubic-bezier(.5,0,.2,1)'}).onfinish=()=>{ f.remove(); discMark(); GD.burst(b.left+b.width/2,b.top+b.height/2,60); }; }
 function openGold(){ const G=$('#gold'); if(!G||G.classList.contains('on')) return; document.getElementById('disc')?.classList.remove('open'); G.classList.add('on'); G.setAttribute('aria-hidden','false');
   requestAnimationFrame(()=>requestAnimationFrame(()=>G.classList.add('vis'))); setTimeout(()=>{ GD.burst(innerWidth/2,innerHeight/2,260); GD.rain(true); },1100); }
-function closeGold(){ const G=$('#gold'); G.classList.remove('vis'); G.setAttribute('aria-hidden','true'); GD.rain(false); setTimeout(()=>G.classList.remove('on'),500); }
+(()=>{ const t=document.querySelector('#gold .gt'); if(!t) return;
+  t.addEventListener('animationend',e=>{ if(e.animationName==='gtin') t.classList.add('ready'); });
+  t.addEventListener('pointermove',e=>{ if(!t.classList.contains('ready')||e.pointerType==='touch') return; const r=t.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+    t.classList.add('tilt'); t.style.setProperty('--ry',((x-.5)*16).toFixed(2)+'deg'); t.style.setProperty('--rx',((.5-y)*12).toFixed(2)+'deg'); t.style.setProperty('--gx',(x*100).toFixed(1)+'%'); t.style.setProperty('--gy',(y*100).toFixed(1)+'%'); });
+  t.addEventListener('pointerleave',()=>{ t.classList.remove('tilt'); t.style.setProperty('--rx','0deg'); t.style.setProperty('--ry','0deg'); }); })();
+function closeGold(){ const G=$('#gold'); G.classList.remove('vis'); G.setAttribute('aria-hidden','true'); GD.rain(false); setTimeout(()=>{ G.classList.remove('on'); const t=G.querySelector('.gt'); t.classList.remove('ready','tilt'); },500); }
 document.addEventListener('click',e=>{ if(e.target.closest('.gtopen')){ e.stopPropagation(); document.getElementById('disc').classList.remove('open'); openGold(); } });
 discMark();
 discDraw();
