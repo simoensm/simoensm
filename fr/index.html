@@ -107,6 +107,9 @@ html.night .idcard.hov,html.night .idcard.open,html.night .idcard:focus-within{b
 html.night .idfacts li span{color:var(--ink2)}
 .idcard.hov,.idcard.open,.idcard:focus-within{background:#f8f9fa}
 html.night .idcard.hov,html.night .idcard.open,html.night .idcard:focus-within{background:#11141b}
+/* the expanded badge must stay opaque: the generic glass hover would otherwise make it see-through */
+#idcard.hov,#idcard.open,#idcard:focus-within{background:#f8f9fa}
+html.night #idcard.hov,html.night #idcard.open,html.night #idcard:focus-within{background:#11141b}
 /* night: every surface that had a light background of its own gets a dark one */
 html.night .tags span,html.night .tags button,html.night .skp button,html.night .idlinks a,html.night .idlinks .qv,html.night .ctc .cp,html.night .ctalt a,html.night .ctalt button,
 html.night .gearnav button,html.night .chipsrow button,html.night .more-rv,html.night .svcgrid span,html.night .pj,html.night .pjfacts div,html.night .fmts div,
@@ -606,14 +609,48 @@ footer a:hover{color:var(--ink)}
 
 /* journey */
 #v-journey{background:#03050a;color:#eef1f6;overflow:hidden}
-#stars{position:absolute;inset:0}
-#globe{position:absolute;inset:0}
+#stars{position:absolute;inset:0;transition:opacity 1.6s var(--ease)}
+#globe{position:absolute;inset:0;transition:opacity 1.1s var(--ease),transform 2.4s cubic-bezier(.16,1,.3,1)}
+/* journey intro: the globe comes in from space, then the page builds around it */
+#v-journey.jnot *{transition:none!important}
+#v-journey.jin #stars{opacity:0}
+#v-journey.jin #globe{opacity:0;transform:scale(.82)}
+.jkick{display:block;font:500 11px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:#7f8aa0;margin-bottom:12px;transition:opacity .8s var(--ease),transform .9s var(--spring)}
+.jtitle .jm{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.jtitle .jm>span{display:inline-block;transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+.jtitle p{transition:opacity .8s var(--ease),transform .9s var(--spring)}
+.jstart{transition:opacity .7s var(--ease),transform .9s var(--spring)}
+#v-journey.jin .jkick,#v-journey.jin .jtitle p,#v-journey.jin .jstart{opacity:0;transform:translateY(12px)}
+#v-journey.jin .jtitle .jm>span{transform:translateY(108%)}
+#v-journey.jin .jstats{opacity:0;transform:translateY(30px)}
+#v-journey.jin .legend{opacity:0}
+#v-journey.jin .jrail button{opacity:0;transform:translateX(-10px)}
+#v-journey.jint .jkick{transition-delay:.55s}#v-journey.jint .jtitle .jm>span{transition-delay:.65s}#v-journey.jint .jtitle p{transition-delay:.85s}#v-journey.jint .jstart{transition-delay:1s}
+#v-journey.jint .jstats{transition-delay:1.15s}#v-journey.jint .jrail{transition-delay:1.2s}#v-journey.jint .legend{transition-delay:1.4s}
+#v-journey.jint .jrail button{transition-delay:calc(1.25s + var(--i) * 60ms)}
+/* every stop, always one click away: a small timeline under the buttons */
+.jrail{position:absolute;left:40px;top:322px;width:300px;padding:8px;border-radius:22px;z-index:4;transition:opacity .6s,transform .9s var(--spring)}
+body.playing .jrail{opacity:0;transform:translateX(-20px);pointer-events:none}
+.jrail .jrk{display:block;padding:6px 12px 8px;font:500 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#7f8aa0}
+.jrail button{position:relative;display:grid;grid-template-columns:18px 64px 1fr;align-items:center;gap:6px;width:100%;height:38px;padding:0 12px;border:0;border-radius:12px;background:none;color:#eef1f6;font:inherit;text-align:left;cursor:pointer;transition:background .3s,opacity .6s,transform .8s var(--spring)}
+.jrail button:hover{background:rgba(255,255,255,.07)}
+.jrail button i{position:relative;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent);transition:transform .4s var(--spring)}
+.jrail button:hover i{transform:scale(1.35)}
+.jrail button:not(:last-child) i::after{content:"";position:absolute;left:4px;top:12px;width:1px;height:29px;background:rgba(255,255,255,.14)}
+.jrail button .y{font:500 10.5px/1 var(--mono);letter-spacing:.04em;color:#8f98a8}
+.jrail button b{font-size:13.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jrail button .go{position:absolute;right:12px;opacity:0;transform:translateX(-4px);transition:opacity .3s,transform .4s var(--spring);color:#9aa3b2;font-size:13px}
+.jrail button:hover .go{opacity:1;transform:none}
+#v-journey.jin .jrail{opacity:0;transform:translateY(20px)}
+@media (max-width:900px){.jrail{display:none}#jall{display:inline-flex!important}}
+@media (max-height:860px){.jrail button{height:32px}.jrail button:not(:last-child) i::after{height:23px;top:11px}}
+
 .gload{position:absolute;inset:0;display:grid;place-items:center;color:#8a909a;font-size:14px;text-align:center}
 .jtitle{position:absolute;left:40px;top:110px;pointer-events:none;transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .jtitle h2{font-size:clamp(34px,4vw,54px);font-weight:600;letter-spacing:-.04em}
 .jtitle p{font-size:16px;color:#9aa3b2;margin-top:8px;max-width:340px;line-height:1.5}
 body.playing .jtitle{opacity:0;transform:translateY(-14px)}
-.jstart{position:absolute;left:40px;top:250px;display:flex;gap:10px;transition:opacity .6s}
+.jstart{position:absolute;left:40px;top:262px;display:flex;gap:10px;transition:opacity .6s}
 body.playing .jstart{opacity:0;pointer-events:none}
 .jbtn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:12px 18px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid var(--dglass-b)}
 .jbtn.primary{background:#eef1f6;color:#0b0d12;border-color:#eef1f6}
@@ -1203,8 +1240,9 @@ esg_web_mining  gesture_recognition  privacy_guard  ...
   <canvas id="place"></canvas>
   <div id="rlabels"></div>
   <div id="plabel" class="plabel"><img id="plL" alt=""><div><b id="plT"></b><span id="plS"></span></div></div>
-  <div class="jtitle"><h2>Journey.</h2><p id="jhint">Where I've studied and worked. Click Belgium to walk through it.</p></div>
-  <div class="jstart"><button class="jbtn primary" id="play"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Start my journey</button><button class="jbtn" id="jall"><svg viewBox="0 0 14 14"><path d="M2 3.5h10M2 7h10M2 10.5h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>See all</button></div>
+  <div class="jtitle"><span class="jkick">Where I have been</span><h2><span class="jm"><span>Journey.</span></span></h2><p id="jhint">Where I've studied and worked. Pick a stop, or start from the beginning.</p></div>
+  <div class="jstart"><button class="jbtn primary" id="play"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Start my journey</button><button class="jbtn" id="jall" style="display:none"><svg viewBox="0 0 14 14"><path d="M2 3.5h10M2 7h10M2 10.5h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>See all</button></div>
+  <div class="jrail dglass" id="jrail" aria-label="Stops"></div>
   <div class="jstats dglass">
     <div class="jtop"><div><b id="nC">18</b><span class="of">/ 195 countries</span></div><div class="pct" id="nP">9%</div></div>
     <div class="bar"><i id="nBar"></i></div>
@@ -1426,6 +1464,9 @@ document.addEventListener('click',e=>{ if(!e.target.closest('#disc')) document.g
 /* ============================ ROUTER ============================ */
 const ROUTES=['overview','journey','studio','atelier','contact']; let route=null;
 function gcHit(path,title,n=0){ try{ const g=window.goatcounter; if(g&&g.count){ g.count({path,title}); return; } }catch(e){ return; } if(n<8) setTimeout(()=>gcHit(path,title,n+1),1000); }
+function journeyIntro(){ const V=$('#v-journey'); if(reduce){ return; } V.classList.add('jnot','jin'); void V.offsetWidth; V.classList.remove('jnot'); V.classList.add('jint'); void V.offsetWidth;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>V.classList.remove('jin'))); clearTimeout(V._t); V._t=setTimeout(()=>V.classList.remove('jint'),2800);
+  if(Journey.intro) Journey.intro(); else Journey.wantIntro=true; }
 function go(r){ if(!ROUTES.includes(r)) r='overview'; if(location.hash!=='#'+r) location.hash=r; else show(r); }
 function show(r){ if(r!=='studio') window.__SCRVID?.pause();
   if(!ROUTES.includes(r)) r='overview';
@@ -1441,7 +1482,7 @@ function show(r){ if(r!=='studio') window.__SCRVID?.pause();
   if(r==='overview'&&prev&&prev!=='overview') scrollTo(0,0);
   if(r!=='journey'){ Journey.stop?.(); window.__G?.pauseAnimation?.(); } else window.__G?.resumeAnimation?.();
   document.querySelector('.aura').style.display = (r==='overview'||r==='contact') ? '' : 'none';
-  if(r==='journey') initGlobe();
+  if(r==='journey'){ initGlobe(); if(prev!=='journey') journeyIntro(); }
   if(r==='studio'||r==='atelier'){ initRoom(); Room.setSide(r, prev!=='studio'&&prev!=='atelier'); if(pendingFocus){ const f=pendingFocus; pendingFocus=null; setTimeout(()=>Room.focus?.(f), prev==='studio'||prev==='atelier'?900:2300); } }
 }
 document.addEventListener('click',e=>{ const t=e.target.closest('[data-go]'); if(t){ e.preventDefault(); go(t.dataset.go); } });
@@ -1592,12 +1633,12 @@ COL.BE='#60a5fa';
 const hexA=(h,a)=>{ const n=parseInt(h.slice(1),16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; };
 const lighten=(h,k=.35)=>{ const n=parseInt(h.slice(1),16); const f=v=>Math.round(v+(255-v)*k); return `rgb(${f(n>>16&255)},${f(n>>8&255)},${f(n&255)})`; };
 const CH=[
-  {kind:'Education', yr:'Sep 2022', t:'Bachelor in Business Engineering', o:'Louvain School of Management · UCLouvain FUCaM Mons', p:'Three years of management, economics, quantitative methods and IT on a campus founded in 1896 and part of UCLouvain since 2011.', a:'Chaussée de Binche, Mons', sites:['fucam'], lat:50.4537, lng:3.9826},
-  {kind:'Business', yr:'Sep 2023', t:'Founded Above Belgium', o:'Self-employed student entrepreneur · Lessines', p:'My photo and video company: sports, motorsports, events, portraits, drone, real estate, macro and product photography, plus video: aftermovies, interviews, products and sports.', a:'Lessines, Hainaut', sites:[], area:'lessines', lat:50.7105, lng:3.8293},
-  {kind:'Experience', yr:'Jan 2025', t:'Business Engineer Intern', o:'Berma · Erpe-Mere and Anderlecht', p:'A Belgian wholesaler of furniture and decoration hardware, founded in 1977. I built the product database for its new webshop and worked in the ERP.', a:'Joseph Cardijnstraat, Erpe-Mere · Maurice Herbettelaan, Anderlecht', sites:['berma','anderlecht'], lat:50.9323, lng:3.9584},
-  {kind:'Experience', yr:'Apr 2025', t:'Treasurer and Financial Manager', o:'FUCaM Junior Consulting · Mons', p:'Restructured the 20-member student consulting association onto Odoo ERP, ran the finances and organised events of 100+ attendees.', a:'UCLouvain FUCaM campus, Mons', sites:['fucam'], lat:50.4537, lng:3.9826, view:1, label:'fjc'},
-  {kind:'Education', yr:'Sep 2025', t:'Master in Business Engineering', o:'Business Analytics · Louvain School of Management', p:'Data and decision science: artificial intelligence, recommender systems, web mining and optimisation.', a:'Chaussée de Binche, Mons', sites:['fucam'], lat:50.4537, lng:3.9826, view:2},
-  {kind:'Education', yr:'Aug 2026', t:'Erasmus at NHH', o:'NHH Norwegian School of Economics · Bergen, Norway', p:"International Finance at Norway's first business school, founded in 1936, on the Sandviken campus just outside the city centre.", a:'Helleveien 30, Bergen', sites:['nhh'], view:2, lat:60.423, lng:5.3021}
+  {kind:'Education', yr:'Sep 2022', t:'Bachelor in Business Engineering', s:'Bachelor', o:'Louvain School of Management · UCLouvain FUCaM Mons', p:'Three years of management, economics, quantitative methods and IT on a campus founded in 1896 and part of UCLouvain since 2011.', a:'Chaussée de Binche, Mons', sites:['fucam'], lat:50.4537, lng:3.9826},
+  {kind:'Business', yr:'Sep 2023', t:'Founded Above Belgium', s:'Above Belgium', o:'Self-employed student entrepreneur · Lessines', p:'My photo and video company: sports, motorsports, events, portraits, drone, real estate, macro and product photography, plus video: aftermovies, interviews, products and sports.', a:'Lessines, Hainaut', sites:[], area:'lessines', lat:50.7105, lng:3.8293},
+  {kind:'Experience', yr:'Jan 2025', t:'Business Engineer Intern', s:'Berma internship', o:'Berma · Erpe-Mere and Anderlecht', p:'A Belgian wholesaler of furniture and decoration hardware, founded in 1977. I built the product database for its new webshop and worked in the ERP.', a:'Joseph Cardijnstraat, Erpe-Mere · Maurice Herbettelaan, Anderlecht', sites:['berma','anderlecht'], lat:50.9323, lng:3.9584},
+  {kind:'Experience', yr:'Apr 2025', t:'Treasurer and Financial Manager', s:'Junior Consulting', o:'FUCaM Junior Consulting · Mons', p:'Restructured the 20-member student consulting association onto Odoo ERP, ran the finances and organised events of 100+ attendees.', a:'UCLouvain FUCaM campus, Mons', sites:['fucam'], lat:50.4537, lng:3.9826, view:1, label:'fjc'},
+  {kind:'Education', yr:'Sep 2025', t:'Master in Business Engineering', s:'Master', o:'Business Analytics · Louvain School of Management', p:'Data and decision science: artificial intelligence, recommender systems, web mining and optimisation.', a:'Chaussée de Binche, Mons', sites:['fucam'], lat:50.4537, lng:3.9826, view:2},
+  {kind:'Education', yr:'Aug 2026', t:'Erasmus at NHH', s:'NHH Bergen', o:'NHH Norwegian School of Economics · Bergen, Norway', p:"International Finance at Norway's first business school, founded in 1936, on the Sandviken campus just outside the city centre.", a:'Helleveien 30, Bergen', sites:['nhh'], view:2, lat:60.423, lng:5.3021}
 ];
 const SITE_INFO={ fucam:{t:'UCLouvain FUCaM Mons',s:'Campus · Mons',logo:'uclouvain.png'}, berma:{t:'Berma',s:'Erpe-Mere',logo:'berma.png'}, anderlecht:{t:'Berma',s:'Anderlecht',logo:'berma.png'}, nhh:{t:'NHH',s:'Sandviken · Bergen',logo:'nhh.png',tall:true}, lessines:{t:'Above Belgium',s:'Lessines',logo:'above-belgium.svg'}, fjc:{t:'FUCaM Junior Consulting',s:'Campus · Mons',logo:'fjc.png',tall:true} };
   let labelOverride=null;
@@ -1873,12 +1914,12 @@ async function initGlobe(){
       $('#cmore').onclick=null;
       $('#clist').addEventListener('click',e=>{ const b=e.target.closest('[data-cc]'); if(!b||playing) return; $$('.ctile').forEach(t=>t.classList.toggle('on',t===b)); const f=world.find(x=>x.properties.id===b.dataset.cc); if(!f) return;
         const G=f.geometry, L=G.type==='Polygon'?[G.coordinates]:G.coordinates; const big=L.reduce((m,p)=>p[0].length>m[0].length?p:m); let sx=0,sy=0,n=0; big[0].forEach(([lo,la])=>{ sx+=lo; sy+=la; n++; }); ctr.autoRotate=false; g.pointOfView({lat:sy/n,lng:sx/n,altitude:1.4},1600); clearTimeout(window.__ar); window.__ar=setTimeout(()=>{ if(!playing) ctr.autoRotate=false; },6000); }); }
-    let hoverF=null;
+    let hoverF=null, rise=true;
     g.width(el.clientWidth).height(el.clientHeight).backgroundColor('rgba(0,0,0,0)').globeImageUrl(oceanTex()).showAtmosphere(true).atmosphereColor('#a9bfff').atmosphereAltitude(.14);
     const apply=()=>g.polygonCapColor(f=> isV(f) ? (f===hoverF?lighten(colOf(f),.45):hexA(colOf(f),.92)) : (f===hoverF?'#262e3c':'#151a23'))
       .polygonSideColor(f=> isV(f)?hexA(colOf(f),.45):'rgba(18,22,30,.9)')
       .polygonStrokeColor(f=> isV(f)?lighten(colOf(f),.5):'#2c3442')
-      .polygonAltitude(f=> isV(f) ? .016 : .005);
+      .polygonAltitude(f=> isV(f) ? (rise?.016:.006) : .005);
     const LOCK='<svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="15.2" r="1.3" fill="currentColor"/><path d="M12 16.4v1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
     g.polygonsData(world).polygonsTransitionDuration(0).polygonLabel(()=> '')
      .onPolygonHover(f=>{ if(document.body.classList.contains('playing')) return; if(f!==hoverF){ hoverF=f; g.polygonCapColor(g.polygonCapColor()); apply(); } el.style.cursor=f?'pointer':'grab'; const tip=$('#gtip');
@@ -1921,7 +1962,7 @@ async function initGlobe(){
         box.style.opacity=k; if(!shown){ box.classList.add('on'); shown=true; } if(k>.85) found('sun'); };
       requestAnimationFrame(tickSun); } ctr.dampingFactor=.08;
     let hoverT=null;
-    el.addEventListener('pointerenter',()=>{ if(document.body.classList.contains('playing')) return; clearTimeout(hoverT); hoverT=setTimeout(()=>{ if(document.body.classList.contains('playing')) return; ctr.autoRotate=false; $('#jhint').textContent='Click Belgium to walk through my journey.'; },350); });
+    el.addEventListener('pointerenter',()=>{ if(document.body.classList.contains('playing')) return; clearTimeout(hoverT); hoverT=setTimeout(()=>{ if(document.body.classList.contains('playing')) return; ctr.autoRotate=false;  },350); });
     el.addEventListener('pointerleave',()=>{ clearTimeout(hoverT); });
     addEventListener('resize',()=>g.width(el.clientWidth).height(el.clientHeight));
 
@@ -2015,6 +2056,21 @@ async function initGlobe(){
     document.addEventListener('click',e=>{ if(!e.target.closest('#jlist,#jall,#pList,#player')) jl.classList.remove('on'); });
     $('#cap').addEventListener('click',()=>{ if(innerWidth<900) $('#cap').classList.toggle('full'); });
     Journey.startAt=i=>{ jl.classList.remove('on'); start(i); };
+    { const R=$('#jrail'); R.innerHTML=`<span class="jrk">Stops</span>`+CH.map((c,i)=>`<button data-i="${i}" style="--i:${i};--c:${KC[c.kind]||'#8fb0ff'}" title="${c.t}"><i></i><span class="y">${c.yr}</span><b>${c.s||c.t}</b><span class="go">&rarr;</span></button>`).join('');
+      R.addEventListener('click',e=>{ const b=e.target.closest('[data-i]'); if(b) start(+b.dataset.i); });
+      // hovering a stop pulses its place on the globe
+      R.addEventListener('pointerover',e=>{ const b=e.target.closest('[data-i]'); if(!b||playing) return; const c=CH[+b.dataset.i]; g.ringsData([c]).ringLat('lat').ringLng('lng').ringColor(()=>t=>`rgba(255,255,255,${(1-t)*.9})`).ringMaxRadius(1.6).ringPropagationSpeed(1.6).ringRepeatPeriod(700); });
+      R.addEventListener('pointerleave',()=>{ if(!playing) g.ringsData([]); }); }
+    /* the intro: the globe arrives from far away and settles on home, the explored countries rise as it lands */
+    Journey.intro=()=>{ if(playing) return; const to=HOME, from={lat:to.lat-22,lng:to.lng-95,altitude:3.6}, T=2600, t0=performance.now();
+      rise=false; apply(); g.pointOfView(from,0); ctr.autoRotate=false;
+      const a0=Math.log(from.altitude), a1=Math.log(to.altitude), ez=t=>1-Math.pow(1-t,4);
+      const step=now=>{ if(playing) return; const t=Math.min(1,(now-t0)/T), e=ez(t);
+        g.pointOfView({lat:from.lat+(to.lat-from.lat)*e,lng:from.lng+(to.lng-from.lng)*e,altitude:Math.exp(a0+(a1-a0)*e)},0);
+        if(t<1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+      setTimeout(()=>{ g.polygonsTransitionDuration(1100); rise=true; apply(); setTimeout(()=>g.polygonsTransitionDuration(0),1300); },1100); };
+    if(Journey.wantIntro){ Journey.wantIntro=false; Journey.intro(); }
     if(Journey.pending!=null){ const i=Journey.pending; Journey.pending=null; setTimeout(()=>start(i),1400); }
     $('#play').onclick=()=>start(0);
     $('#exit').onclick=stop;
