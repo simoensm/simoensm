@@ -1799,7 +1799,7 @@ const Region = (()=>{
       const eggAt=e=>{ const S=site.fucam; if(!S||!S.egg||current!=='fucam'||cam.d>5000||alpha<.97) return false; mv.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1); rc.setFromCamera(mv,camera); const hit=rc.intersectObjects(S.grp.children,false)[0]; return !!hit&&hit.object===S.egg; };
       canvas.addEventListener('pointermove',e=>{ const on=eggAt(e); canvas.style.cursor=on?'pointer':''; const m=site.fucam?.egg?.material; if(m&&!glow) m.emissiveIntensity=on?.18:0; });
       canvas.addEventListener('click',e=>{ if(!eggAt(e)) return; const m=site.fucam.egg.material; glow=1; m.emissiveIntensity=.7; setTimeout(()=>{ glow=0; m.emissiveIntensity=0; },2200);
-        toast('Domaine des Bruyères 12. Probably the best memories of my life.'); window.found&&window.found('bruyeres'); }); }
+        toast('A lot of things happened here. Probably the best memories of my life.'); window.found&&window.found('bruyeres'); }); }
     // city labels
     const host=$('#rlabels'); CITIES.forEach(([n,lat,lon])=>{ const e=document.createElement('div'); e.className='rl'; e.textContent=n; host.appendChild(e); const [x,z]=P(lat,lon); cityEls.push({e,v:new THREE.Vector3(x,0,z)}); });
     const vOff=()=>{ if(innerWidth<900) camera.setViewOffset(innerWidth,innerHeight,0,innerHeight*.15,innerWidth,innerHeight); else camera.clearViewOffset(); };
