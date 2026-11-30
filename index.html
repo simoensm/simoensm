@@ -1125,7 +1125,7 @@ html,body{overflow-x:clip}
         <div class="idlinks"><a href="https://www.linkedin.com/in/mathiassimoens" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/simoensm" target="_blank" rel="noopener">GitHub</a><a href="mailto:mathias.simoens@student.uclouvain.be">Email</a><button type="button" class="qv" data-qv>Quick view</button><a href="cv.pdf" class="cvlink">CV</a></div>
       </div></div>
     </div></div>
-    <div class="eyb" id="eyb">Portfolio</div>
+    <div class="eyb"><span id="eyb">Portfolio</span><span id="eyv"></span></div>
     <h1 class="nojs" id="htitle">MSc in Business Engineering.<br><em>Data, code and light.</em></h1>
     <p class="sub">Master's student in Business Analytics at Louvain School of Management. I build models and software that answer business questions, and I run Above Belgium, my photo and video company, as a self-employed student entrepreneur.</p>
     <div class="cta">
@@ -1382,6 +1382,10 @@ afterIntro(()=>setTimeout(()=>document.getElementById('idcard')?.classList.remov
 (()=>{ const h=document.getElementById('htitle'); if(!h) return; const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   // the label shows when the site was last updated
   const eb=document.getElementById('eyb'); if(eb){ const d=new Date(document.lastModified); if(!isNaN(d)) eb.textContent='Portfolio · Updated on '+d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}); }
+  /* total views of the whole site, from GoatCounter's public counter */
+  fetch('https://simoensm.goatcounter.com/counter/TOTAL.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ const n=j&&parseInt(String(j.count).replace(/\D/g,''),10); if(!n) return;
+    const L=window.__LANG||'en', loc={en:'en-GB',fr:'fr-BE',nl:'nl-BE'}[L]||'en-GB', w={en:'views',fr:'vues',nl:'weergaven'}[L]||'views';
+    const v=document.getElementById('eyv'); if(v){ v.setAttribute('translate','no'); v.textContent=' · '+n.toLocaleString(loc)+' '+w; } }).catch(()=>{});
   const em=h.querySelector('em'), br=h.querySelector('br'); const t1=[...h.childNodes].filter(n=>n!==em&&n!==br).map(n=>n.textContent).join('').trim();
   const a=document.createElement('span'); a.className='ln a'; a.textContent=t1; h.innerHTML=''; h.appendChild(a); if(em){ em.classList.add('ln','b'); h.appendChild(em); }
   h.classList.remove('nojs'); h.classList.add('seq');
