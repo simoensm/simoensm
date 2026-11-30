@@ -956,6 +956,19 @@ body.focused .sheet{transform:none}
 .sheet .note{font-size:13px;color:var(--ink2);background:rgba(255,255,255,.6);border-radius:14px;padding:12px 14px;margin:16px 0;border:1px solid var(--line)}
 .rload{position:absolute;inset:0;display:grid;place-items:center;color:#8a909a;font-size:14px;background:#0e0e0f;transition:opacity .8s}
 .disc{position:fixed;top:22px;right:22px;z-index:120;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+/* real view counts from GoatCounter, refreshed every minute */
+.disc .vcount{position:absolute;top:48px;right:0;height:32px;cursor:default;padding:0 12px 0 11px;gap:8px;white-space:nowrap;font-size:11.5px;transition:opacity .3s,transform .5s var(--spring)}
+.disc.open .vcount{opacity:0;transform:translateY(-6px);pointer-events:none}
+.disc .vcount[hidden]{display:none}
+.vcount b{font-weight:600;font-variant-numeric:tabular-nums}
+.vcount .vsep{width:1px;height:14px;background:currentColor;opacity:.2}
+.vcount .vdot{position:relative;width:7px;height:7px;border-radius:50%;background:#34c759}
+.vcount .vdot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid #34c759;opacity:0;animation:vping 2.4s ease-out infinite}
+@keyframes vping{0%{transform:scale(.4);opacity:.8}100%{transform:scale(1.4);opacity:0}}
+.vcount b.bump{animation:vbump .6s var(--spring)}
+@keyframes vbump{40%{transform:translateY(-2px);color:#34c759}}
+.vcount b{display:inline-block}
+@media (max-width:640px){.disc .vcount{font-size:11px;padding:0 10px;gap:7px}}
 .discb{display:flex;align-items:center;gap:8px;height:40px;padding:0 13px 0 6px;border-radius:999px;border:1px solid var(--glass-b,rgba(255,255,255,.6));background:rgba(255,255,255,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 10px 30px -14px rgba(20,30,60,.35);cursor:pointer;font:500 12.5px/1 var(--mono);color:var(--ink);transition:transform .5s var(--spring),background .5s,color .5s}
 .discb:hover{transform:translateY(-1px)}
 body.dark .discb{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(18,21,28,.9);border-color:var(--dglass-b);color:#eef1f6;box-shadow:0 14px 34px -16px rgba(0,0,0,.7)}
@@ -1128,7 +1141,7 @@ html,body{overflow-x:clip}
         <div class="idlinks"><a href="https://www.linkedin.com/in/mathiassimoens" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/simoensm" target="_blank" rel="noopener">GitHub</a><a href="mailto:mathias.simoens@student.uclouvain.be">Email</a><button type="button" class="qv" data-qv>Quick view</button><a href="cv.pdf" class="cvlink">CV</a></div>
       </div></div>
     </div></div>
-    <div class="eyb"><span id="eyb">Portfolio</span><span id="eyv"></span></div>
+    <div class="eyb" id="eyb">Portfolio</div>
     <h1 class="nojs" id="htitle">MSc in Business Engineering.<br><em>Data, code and light.</em></h1>
     <p class="sub">Master's student in Business Analytics at Louvain School of Management. I build models and software that answer business questions, and I run Above Belgium, my photo and video company, as a self-employed student entrepreneur.</p>
     <div class="cta">
@@ -1284,7 +1297,7 @@ esg_web_mining  gesture_recognition  privacy_guard  ...
 </section>
 
 <div class="lb" id="lb"><button class="lbx" id="lbX" aria-label="Close">&times;</button><button class="lbn lbp" id="lbP" aria-label="Previous">&#8249;</button><img id="lbImg" alt=""><button class="lbn" id="lbN" aria-label="Next">&#8250;</button><div class="lbcap" id="lbCap"></div></div>
-<div class="disc" id="disc"><button class="discb" id="discb" aria-label="Discovery status"><svg viewBox="0 0 28 28"><circle class="tr" cx="14" cy="14" r="11" fill="none" stroke-width="2.6"/><circle class="pr" id="discr" cx="14" cy="14" r="11" fill="none" stroke-width="2.6" stroke-dasharray="69.1" stroke-dashoffset="69.1"/></svg><span class="pc" id="discn">0%</span><span class="nw" id="discw"></span></button>
+<div class="disc" id="disc"><div class="discb vcount" id="vcount" aria-live="polite" translate="no" hidden><i class="vdot"></i><span><b id="vtoday">0</b> <span id="vtl">today</span></span><span class="vsep"></span><span><b id="vtotal">0</b> <span id="vvl">views</span></span></div><button class="discb" id="discb" aria-label="Discovery status"><svg viewBox="0 0 28 28"><circle class="tr" cx="14" cy="14" r="11" fill="none" stroke-width="2.6"/><circle class="pr" id="discr" cx="14" cy="14" r="11" fill="none" stroke-width="2.6" stroke-dasharray="69.1" stroke-dashoffset="69.1"/></svg><span class="pc" id="discn">0%</span><span class="nw" id="discw"></span></button>
   <div class="discp glass" id="discp"><div class="k">Discovery status</div><h4 id="disch">0%</h4><div class="dbar"><i id="discbar"></i></div><p class="sm">How much of me you have uncovered on this site. Visit every page, open things up and look closely: some of it is hidden.</p><div class="prize"><svg viewBox="0 0 24 24" fill="none" stroke="#b8862b" stroke-width="1.8"><path d="M3 8h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 8v10" stroke-dasharray="2 2"/></svg><span><b>Reach 100% and win a free photoshoot.</b>Up to 3 hours, photo and video.</span></div><button class="gtopen" type="button">Show my golden ticket</button></div></div>
 <div id="medal" aria-hidden="true"><div class="md"><div class="rib"><i></i><i></i><i></i></div><div class="coin"><svg viewBox="-100 -100 200 200"><defs>
 <radialGradient id="mg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff4c2"/><stop offset=".35" stop-color="#f2c94c"/><stop offset=".7" stop-color="#c8921e"/><stop offset="1" stop-color="#8a5a0c"/></radialGradient>
@@ -1385,10 +1398,7 @@ afterIntro(()=>setTimeout(()=>document.getElementById('idcard')?.classList.remov
 (()=>{ const h=document.getElementById('htitle'); if(!h) return; const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   // the label shows when the site was last updated
   const eb=document.getElementById('eyb'); if(eb){ const d=new Date(document.lastModified); if(!isNaN(d)) eb.textContent='Portfolio · Updated on '+d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}); }
-  /* total views of the whole site, from GoatCounter's public counter */
-  fetch('https://simoensm.goatcounter.com/counter/TOTAL.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ const n=j&&parseInt(String(j.count).replace(/\D/g,''),10); if(!n) return;
-    const L=window.__LANG||'en', loc={en:'en-GB',fr:'fr-BE',nl:'nl-BE'}[L]||'en-GB', w={en:'views',fr:'vues',nl:'weergaven'}[L]||'views';
-    const v=document.getElementById('eyv'); if(v){ v.setAttribute('translate','no'); v.textContent=' · '+n.toLocaleString(loc)+' '+w; } }).catch(()=>{});
+
   const em=h.querySelector('em'), br=h.querySelector('br'); const t1=[...h.childNodes].filter(n=>n!==em&&n!==br).map(n=>n.textContent).join('').trim();
   const a=document.createElement('span'); a.className='ln a'; a.textContent=t1; h.innerHTML=''; h.appendChild(a); if(em){ em.classList.add('ln','b'); h.appendChild(em); }
   h.classList.remove('nojs'); h.classList.add('seq');
@@ -1435,6 +1445,20 @@ const allFound=()=>DISC.every(d=>discGot.has(d[0]));
 const discPc=()=>Math.round(DISC.filter(d=>discGot.has(d[0])).length/DISC.length*100);
 const ticketOk=v=>{ let h=5381; for(const ch of String(v).toUpperCase().replace(/\s+/g,'')) h=(h*33+ch.charCodeAt(0))>>>0; return h===2529701853; };
 let hasTicket=false; try{ hasTicket=localStorage.getItem('ms-ticket')==='1'; }catch(e){}
+/* live view counter: total views and views today (Brussels date), real numbers only */
+(()=>{ const box=document.getElementById('vcount'); if(!box) return; const base='https://simoensm.goatcounter.com/counter/TOTAL.json';
+  const L=window.__LANG||'en', loc={en:'en-GB',fr:'fr-BE',nl:'nl-BE'}[L]||'en-GB';
+  $('#vtl').textContent={en:'today',fr:"aujourd'hui",nl:'vandaag'}[L]||'today'; $('#vvl').textContent={en:'views',fr:'vues',nl:'weergaven'}[L]||'views';
+  const num=j=>j?parseInt(String(j.count).replace(/\D/g,''),10)||0:null;
+  const get=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const today=()=>{ try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Brussels'}).format(new Date()); }catch(e){ return new Date().toISOString().slice(0,10); } };
+  const set=(el,n)=>{ const old=+el.dataset.n||0; if(old===n&&el.dataset.n) return; el.dataset.n=n;
+    const t0=performance.now(), from=old&&old<n?old:n; const step=now=>{ const k=Math.min(1,(now-t0)/700), v=Math.round(from+(n-from)*(1-Math.pow(1-k,3))); el.textContent=v.toLocaleString(loc); if(k<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); if(old&&n>old){ el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } };
+  const load=async()=>{ const [a,b]=await Promise.all([get(base),get(base+'?start='+today())]); const tot=num(a), td=num(b); if(tot==null) return;
+    box.hidden=false; set($('#vtotal'),tot); set($('#vtoday'),td||0); };
+  setTimeout(load,1500); setInterval(()=>{ if(!document.hidden) load(); },60000);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) load(); }); })();
 function discMark(){ const d=document.getElementById('disc'); if(!d) return; d.classList.toggle('hasgt',hasTicket); d.classList.toggle('won',hasTicket&&allFound()); }
 function checkGold(fresh){ discMark(); if(!allFound()) return; if(hasTicket){ if(fresh) setTimeout(openGold,2600); return; }
   if(fresh) setTimeout(()=>toast('Everything discovered. One last secret is not on the page: look where builders look.'),2700); }
